@@ -1,0 +1,7 @@
+.git
+.gitignore
+log/*
+tmp/*
+storage/*
+.DS_Store
+docker-compose.yml

@@ -1,0 +1,19 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV.fetch("DATABASE_HOST", "localhost") %>
+  username: <%= ENV.fetch("DATABASE_USER", "geo_rails") %>
+  password: <%= ENV.fetch("DATABASE_PASSWORD", "geo_rails_password") %>
+
+development:
+  <<: *default
+  database: geo_rails_development
+
+test:
+  <<: *default
+  database: geo_rails_test
+
+production:
+  <<: *default
+  database: geo_rails_production

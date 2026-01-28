@@ -1,0 +1,127 @@
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35m (67.4ms)[0m  [1m[35mCREATE DATABASE "geo_rails_development" ENCODING = 'unicode' /*application='App'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35m (79.5ms)[0m  [1m[35mCREATE DATABASE "geo_rails_test" ENCODING = 'unicode' /*application='App'*/[0m
+  [1m[35m (15.6ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='App'*/[0m
+  [1m[35m (1.4ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='App'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_try_advisory_lock(2834133960797945085) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='App'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (4.8ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-01-28 08:07:46.781174', '2026-01-28 08:07:46.781176') RETURNING "key" /*application='App'*/[0m
+Migrating to EnablePostgisExtension (20260128000001)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260128000001') RETURNING "version" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+Migrating to CreateUsers (20260128000002)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[35m (4.5ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "name" character varying NOT NULL, "email" character varying NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='App'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email") /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.5ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260128000002') RETURNING "version" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+Migrating to CreatePoints (20260128000003)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[35m (18.4ms)[0m  [1m[35mCREATE TABLE "points" ("id" bigserial primary key, "name" character varying NOT NULL, "description" text, "user_id" bigint NOT NULL, "lonlat" geography(Point) NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_206a3ea05e"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='App'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_points_on_user_id" ON "points" ("user_id") /*application='App'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[35mCREATE INDEX "index_points_on_lonlat" ON "points" USING gist ("lonlat") /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260128000003') RETURNING "version" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_advisory_unlock(2834133960797945085) /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public, topology, tiger /*application='App'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO topology /*application='App'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public, topology, tiger /*application='App'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO tiger /*application='App'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public, topology, tiger /*application='App'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='App'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public, topology, tiger /*application='App'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO topology /*application='App'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public, topology, tiger /*application='App'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO tiger /*application='App'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public, topology, tiger /*application='App'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'alice@example.com' LIMIT 1 /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mUser Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'alice@example.com' LIMIT 1 /*application='App'*/[0m
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "created_at", "updated_at") VALUES ('Alice', 'alice@example.com', '2026-01-28 08:07:47.065038', '2026-01-28 08:07:47.065038') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'bob@example.com' LIMIT 1 /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'bob@example.com' LIMIT 1 /*application='App'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "created_at", "updated_at") VALUES ('Bob', 'bob@example.com', '2026-01-28 08:07:47.069134', '2026-01-28 08:07:47.069134') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mPoint Load (0.2ms)[0m  [1m[34mSELECT "points".* FROM "points" WHERE "points"."name" = 'Tokyo Tower' LIMIT 1 /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mPoint Create (6.4ms)[0m  [1m[32mINSERT INTO "points" ("name", "description", "user_id", "lonlat", "created_at", "updated_at") VALUES ('Tokyo Tower', 'Iconic red tower in Minato', 1, 'SRID=4326;POINT (139.7454 35.6586)', '2026-01-28 08:07:47.083938', '2026-01-28 08:07:47.083938') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mPoint Load (0.1ms)[0m  [1m[34mSELECT "points".* FROM "points" WHERE "points"."name" = 'Tokyo Skytree' LIMIT 1 /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mPoint Create (0.9ms)[0m  [1m[32mINSERT INTO "points" ("name", "description", "user_id", "lonlat", "created_at", "updated_at") VALUES ('Tokyo Skytree', 'Tallest structure in Japan', 1, 'SRID=4326;POINT (139.8107 35.7101)', '2026-01-28 08:07:47.092654', '2026-01-28 08:07:47.092654') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mPoint Load (0.1ms)[0m  [1m[34mSELECT "points".* FROM "points" WHERE "points"."name" = 'Shibuya Crossing' LIMIT 1 /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mPoint Create (0.7ms)[0m  [1m[32mINSERT INTO "points" ("name", "description", "user_id", "lonlat", "created_at", "updated_at") VALUES ('Shibuya Crossing', 'Famous pedestrian scramble', 2, 'SRID=4326;POINT (139.7005 35.6595)', '2026-01-28 08:07:47.095654', '2026-01-28 08:07:47.095654') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mPoint Load (0.2ms)[0m  [1m[34mSELECT "points".* FROM "points" WHERE "points"."name" = 'Senso-ji Temple' LIMIT 1 /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mPoint Create (0.8ms)[0m  [1m[32mINSERT INTO "points" ("name", "description", "user_id", "lonlat", "created_at", "updated_at") VALUES ('Senso-ji Temple', 'Oldest temple in Tokyo', 2, 'SRID=4326;POINT (139.7966 35.7148)', '2026-01-28 08:07:47.105471', '2026-01-28 08:07:47.105471') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mPoint Load (0.1ms)[0m  [1m[34mSELECT "points".* FROM "points" WHERE "points"."name" = 'Meiji Shrine' LIMIT 1 /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mPoint Create (0.8ms)[0m  [1m[32mINSERT INTO "points" ("name", "description", "user_id", "lonlat", "created_at", "updated_at") VALUES ('Meiji Shrine', 'Shinto shrine in Shibuya', 1, 'SRID=4326;POINT (139.6993 35.6764)', '2026-01-28 08:07:47.108436', '2026-01-28 08:07:47.108436') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mPoint Load (0.1ms)[0m  [1m[34mSELECT "points".* FROM "points" WHERE "points"."name" = 'Imperial Palace' LIMIT 1 /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='App'*/[0m
+  [1m[36mPoint Create (1.1ms)[0m  [1m[32mINSERT INTO "points" ("name", "description", "user_id", "lonlat", "created_at", "updated_at") VALUES ('Imperial Palace', 'Primary residence of the Emperor', 2, 'SRID=4326;POINT (139.7528 35.6852)', '2026-01-28 08:07:47.111036', '2026-01-28 08:07:47.111036') RETURNING "id" /*application='App'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='App'*/[0m
+  [1m[36mUser Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "users" /*application='App'*/[0m
+  [1m[36mPoint Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "points" /*application='App'*/[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Started GET "/up" for 172.18.0.1 at 2026-01-28 08:08:14 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (1.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='App'*/[0m
+Processing by Rails::HealthController#show as */*
+  Rendering html template
+  Rendered html template (Duration: 0.0ms | GC: 0.0ms)
+Completed 200 OK in 9ms (Views: 5.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/users" for 172.18.0.1 at 2026-01-28 08:08:30 +0000
+Processing by Api::V1::UsersController#index as */*
+  [1m[36mUser Load (61.5ms)[0m  [1m[34mSELECT "users".* FROM "users" /*action='index',application='App',controller='users'*/[0m
+  ↳ app/controllers/api/v1/users_controller.rb:7:in 'Api::V1::UsersController#index'
+Completed 200 OK in 94ms (Views: -28.2ms | ActiveRecord: 109.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/points" for 172.18.0.1 at 2026-01-28 08:08:30 +0000
+Processing by Api::V1::PointsController#index as */*
+  [1m[36mPoint Load (14.6ms)[0m  [1m[34mSELECT "points".* FROM "points" /*action='index',application='App',controller='points'*/[0m
+  ↳ app/controllers/api/v1/points_controller.rb:7:in 'Enumerable#map'
+  [1m[36mUser Load (0.9ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IN (1, 2) /*action='index',application='App',controller='points'*/[0m
+  ↳ app/controllers/api/v1/points_controller.rb:7:in 'Enumerable#map'
+Completed 200 OK in 35ms (Views: 0.3ms | ActiveRecord: 18.6ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/points/nearby?longitude=139.7454&latitude=35.6586&distance=5000" for 172.18.0.1 at 2026-01-28 08:08:35 +0000
+Processing by Api::V1::PointsController#show as */*
+  Parameters: {"longitude" => "139.7454", "latitude" => "35.6586", "distance" => "5000", "id" => "nearby"}
+  [1m[36mPoint Load (1.3ms)[0m  [1m[34mSELECT "points".* FROM "points" WHERE "points"."id" = NULL LIMIT 1 /*action='show',application='App',controller='points'*/[0m
+  ↳ app/controllers/api/v1/points_controller.rb:51:in 'Api::V1::PointsController#set_point'
+Completed 404 Not Found in 8ms (ActiveRecord: 1.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+ActiveRecord::RecordNotFound (Couldn't find Point with 'id'="nearby"):
+  
+app/controllers/api/v1/points_controller.rb:51:in 'Api::V1::PointsController#set_point'
+Started GET "/api/v1/points/nearby?longitude=139.7454&latitude=35.6586&distance=5000" for 172.18.0.1 at 2026-01-28 08:08:50 +0000
+Processing by Api::V1::PointsController#nearby as */*
+  Parameters: {"longitude" => "139.7454", "latitude" => "35.6586", "distance" => "5000"}
+  [1m[36mPoint Load (62.4ms)[0m  [1m[34mSELECT "points".* FROM "points" WHERE (ST_DWithin(lonlat, 'POINT (139.7454 35.6586)'::geography, 5000.0)) ORDER BY ST_Distance(lonlat, 'POINT (139.7454 35.6586)'::geography) /*action='nearby',application='App',controller='points'*/[0m
+  ↳ app/controllers/api/v1/points_controller.rb:45:in 'Enumerable#map'
+Completed 200 OK in 69ms (Views: 0.1ms | ActiveRecord: 64.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
